@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafePath — Safety-Aware Route Planner</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <header class="brand">
+        <div class="brand-badge">SP</div>
+        <div>
+          <h1>SafePath</h1>
+          <p id="area-label">Loading neighborhood...</p>
+        </div>
+      </header>
+
+      <section class="card controls-card">
+        <div class="field">
+          <label for="origin-input">Origin (A)</label>
+          <div class="search-row">
+            <input id="origin-input" type="text" placeholder="Click map or search place..." />
+            <button id="origin-search-btn" type="button" title="Search origin">Go</button>
+          </div>
+          <small id="origin-coords" class="coords-hint">Not set — click map</small>
+        </div>
+
+        <div class="field">
+          <label for="dest-input">Destination (B)</label>
+          <div class="search-row">
+            <input id="dest-input" type="text" placeholder="Click map or search place..." />
+            <button id="dest-search-btn" type="button" title="Search destination">Go</button>
+          </div>
+          <small id="dest-coords" class="coords-hint">Not set — click map</small>
+        </div>
+
+        <div class="field">
+          <label for="time-input">Time of Day</label>
+          <div class="time-row">
+            <input id="time-input" type="time" value="22:30" />
+            <button id="now-btn" type="button" class="secondary-btn">Now</button>
+          </div>
+          <div class="preset-row">
+            <button type="button" class="chip" data-time="11:00">Day (11:00)</button>
+            <button type="button" class="chip" data-time="19:00">Eve (19:00)</button>
+            <button type="button" class="chip active" data-time="22:30">Night (22:30)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="slider-header">
+            <label for="alpha-slider">Safety Priority</label>
+            <span id="alpha-value">3.0</span>
+          </div>
+          <input id="alpha-slider" type="range" min="0" max="5" step="0.5" value="3" />
+          <div class="slider-labels">
+            <span>Fastest</span>
+            <span>Balanced</span>
+            <span>Max Safety</span>
+          </div>
+        </div>
+
+        <label class="toggle-row">
+          <input id="heatmap-toggle" type="checkbox" />
+          <span>Show street safety heatmap</span>
+        </label>
+
+        <div class="action-row">
+          <button id="route-btn" type="button" class="primary-btn">Find Safe Route</button>
+          <button id="demo-btn" type="button" class="secondary-btn" title="Load sample Indiranagar route">Sample</button>
+        </div>
+      </section>
+
+      <div id="status-banner" class="banner hidden"></div>
+
+      <section id="results-section" class="hidden">
+        <div id="explanation-box" class="explanation-card"></div>
+        <div id="detour-warning" class="warning-card hidden"></div>
+
+        <div class="route-cards">
+          <div class="route-card fastest-card">
+            <div class="route-header">
+              <span class="dot blue"></span>
+              <h3>Fastest Route</h3>
+              <span id="fastest-score" class="score-pill">--/100</span>
+            </div>
+            <div class="route-stats">
+              <div><strong id="fastest-time">--</strong><span>min</span></div>
+              <div><strong id="fastest-dist">--</strong><span>m</span></div>
+              <div><strong id="fastest-lamps">--</strong><span>lamps/100m</span></div>
+            </div>
+            <p id="fastest-weak" class="weak-note"></p>
+          </div>
+
+          <div class="route-card safest-card">
+            <div class="route-header">
+              <span class="dot green"></span>
+              <h3>Safest Route</h3>
+              <span id="safest-score" class="score-pill">--/100</span>
+            </div>
+            <div class="route-stats">
+              <div><strong id="safest-time">--</strong><span>min</span></div>
+              <div><strong id="safest-dist">--</strong><span>m</span></div>
+              <div><strong id="safest-lamps">--</strong><span>lamps/100m</span></div>
+            </div>
+            <p id="safest-weak" class="weak-note"></p>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <main id="map-container">
+      <div id="map"></div>
+      <div class="map-legend">
+        <span><i class="swatch blue"></i> Fastest</span>
+        <span><i class="swatch green"></i> Safest</span>
+        <span><i class="swatch warn"></i> Weakest Segment</span>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
